@@ -1,0 +1,57 @@
+import { Calendar, momentLocalizer } from 'react-big-calendar';
+import moment from 'moment';
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+const localizer = momentLocalizer(moment);
+
+const Working = () => {
+  const {t} = useTranslation();
+   const [currentDate, setCurrentDate] = useState(new Date());
+    const [currentView, setCurrentView] = useState('week');
+  
+    const myEventsList = [
+      
+    ];
+  
+    return (
+      <div>
+        <div style={{ marginTop: '6vh', marginLeft: '2vh', display: 'flex', gap: '3vw'}}>
+          <button 
+          style={{backgroundColor: 'white', 
+          borderRadius: '6px', 
+          border: '2px grey solid',
+          padding: '10px 20px',
+          cursor: 'pointer'}}>
+            {t("allMachines")}
+          </button>
+          <button 
+          style={{backgroundColor: 'white', 
+          borderRadius: '6px', 
+          border: '2px grey solid',
+          padding: '10px 20px',
+          cursor: 'pointer'}}>
+            {t("singleMachine")}
+          </button>
+        </div>
+        <div style={{ height: '80vh', marginTop: '6vh' }}> 
+          <Calendar
+            localizer={localizer}
+            events={myEventsList}
+            startAccessor="start" 
+            endAccessor="end"
+            date={currentDate}
+            onNavigate={setCurrentDate}
+            view={currentView} 
+            onView={setCurrentView}
+            defaultDate={new Date()}
+            views={['month', 'week']} 
+          />
+        </div>
+      </div>
+      
+    );
+}
+
+export default Working
