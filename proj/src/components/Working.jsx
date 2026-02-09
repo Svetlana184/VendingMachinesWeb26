@@ -1,22 +1,39 @@
 import { Calendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const localizer = momentLocalizer(moment);
 
 const Working = () => {
   const {t} = useTranslation();
-   const [currentDate, setCurrentDate] = useState(new Date());
-    const [currentView, setCurrentView] = useState('week');
-  
-    const myEventsList = [
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [currentView, setCurrentView] = useState('week');
+  const [myEventsList, setMyEventList] = useState([]);
+
+  useEffect(() => {
+  fetch('http://localhost:5299/api/machines')
+    .then((response) => response.json()) 
+    .then((json) => {
+      console.log('Полученные данные с сервера:', json); 
       
-    ];
-  
+      const evs = json.map((item, index) => ({
+        id: index,
+        title: "плановая работа",
+        allDay: true,
+        start: item.NextMaintenanceDate, 
+        end: item.NextMaintenanceDate
+      }));
+      
+      console.log('Созданные события:', evs); 
+      setMyEventList(evs);
+    })
+    .catch((error) => console.error('Ошибка:', error));
+}, []);
+
     return (
-      <div>
+      <div style={{maxWidth:'100vw'}}>
         <div style={{ marginTop: '6vh', marginLeft: '2vh', display: 'flex', gap: '3vw'}}>
           <button 
           style={{backgroundColor: 'white', 
