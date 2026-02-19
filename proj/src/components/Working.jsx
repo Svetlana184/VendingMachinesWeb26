@@ -31,6 +31,24 @@ const Working = () => {
     })
     .catch((error) => console.error('Ошибка:', error));
 }, []);
+const CustomEvent = ({ event }) => {
+  return (
+    <div style={{
+      backgroundColor: 'red',
+      padding: '2px 5px',
+      borderRadius: '3px',
+      color: 'white',
+      fontSize: '12px',
+      height: '100%',
+      overflow: 'hidden'
+    }}>
+      <strong>{event.title}</strong>
+      {event.description && (
+        <div style={{ fontSize: '10px' }}>{event.description}</div>
+      )}
+    </div>
+  );
+};
 
     return (
       <div style={{maxWidth:'100vw'}}>
@@ -56,14 +74,17 @@ const Working = () => {
           <Calendar
             localizer={localizer}
             events={myEventsList}
-            startAccessor="start" 
+            startAccessor="start"
             endAccessor="end"
+            defaultDate={new Date()}
             date={currentDate}
             onNavigate={setCurrentDate}
-            view={currentView} 
+            view={currentView}
             onView={setCurrentView}
-            defaultDate={new Date()}
-            views={['month', 'week']} 
+            views={['month', 'week']}
+            components={{
+              event:CustomEvent
+            }}
           />
         </div>
       </div>

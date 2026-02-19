@@ -1,0 +1,2 @@
+﻿IdVendingMachine;Name;SerialNumber;InventNumber;Location;Model;Company;PaymentType;Status;NotificationTemplate;WorkingHours;Engineer
+99999;Офис Газпром;111111;222;с. Бийск, ш. Астраханское, д. 22 к. 5, 022400;Rheavendors Luce E5;ООО Торговые Аппараты;Монетоприемник, Купюроприемник  ;Обслуживается;Стандартный;9:00 - 18:00;Новиков Ипполит Власович

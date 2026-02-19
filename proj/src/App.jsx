@@ -1,6 +1,6 @@
 import './App.scss'
 import Header from './components/Header'
-import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import TA from './components/TA';
 import Working from './components/Working';
 import Maitn from './components/Maitn';
